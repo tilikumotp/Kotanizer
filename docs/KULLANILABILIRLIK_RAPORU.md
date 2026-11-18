@@ -17,7 +17,7 @@ Bu puanlar kullanılabilirlik sezgisel değerlendirmesidir; kullanıcı testi ve
 - Klasör seçici açıldı; boş durum ve hata görünümü incelendi.
 - Tarama, analiz, önizleme, dönüştürme ve dosya açma düğmelerinin bağlı oldukları akışlar kaynak kodundan kontrol edildi.
 
-**Sınır:** İlk inceleme sırasında API/backend çalışmadığından tarayıcı istekleri `502 Bad Gateway` ile sonuçlandı. 18 Kasım 2026'da gerçek bir klasörle yapılan koşuda tarama ve analiz doğrulandı: 464 belgelik bir klasör tarandı, 369 belge 35 kümeye ayrıldı ve mevcut-klasör (seeded) modunda 18 klasör korundu; tarama sırasında silinen dosyalar işlem durdurmadan atlandı. Dönüştürme, önizleme onayı ve geri alma akışları hâlâ uçtan uca doğrulanmadı.
+**Sınır:** İlk inceleme sırasında API/backend çalışmadığından tarayıcı istekleri `502 Bad Gateway` ile sonuçlandı. 18 Kasım 2026'da gerçek bir klasörle yapılan koşuda tarama, analiz ve kuru çalıştırma planı doğrulandı: 464 belgelik bir klasör tarandı, 369 belge 35 kümeye ayrıldı, mevcut-klasör (seeded) modunda 18 klasör korundu ve `/api/transactions/plan` 200 döndü; tarama sırasında silinen dosyalar işlem durdurmadan atlandı. Plan **uygulanmadı** (`/api/transactions/execute` çağrılmadı); dosya taşıma yürütmesi ve geri alma hâlâ uçtan uca doğrulanmadı.
 
 ## İyi çalışan taraflar
 
