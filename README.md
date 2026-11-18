@@ -4,7 +4,7 @@ Windows-first, local-first desktop software for document conversion, semantic co
 
 ## Download
 
-The easiest way to use Kotanizer is the prebuilt installer from [GitHub Releases](../../releases): download `Kotanizer-Setup.exe`, run it, done. A portable `Kotanizer-Windows-x64.zip` (no installation required, extract and run `Kotanizer.exe`) is published alongside it. Both bundles ship the bundled Model2Vec model, so semantic search works out of the box.
+The easiest way to use Kotanizer is the prebuilt installer from [GitHub Releases](https://github.com/tilikumotp/Kotanizer/releases): download `Kotanizer-Setup.exe`, run it, done. A portable `Kotanizer-Windows-x64.zip` (no installation required, extract and run `Kotanizer.exe`) is published alongside it. Both bundles ship the bundled Model2Vec model, so semantic search works out of the box. The installer is unsigned, so Windows SmartScreen will warn once — check the SHA-256 published in the release notes.
 
 Prefer building from source? Follow the quick start below.
 
@@ -13,7 +13,7 @@ Prefer building from source? Follow the quick start below.
 Requirements: 64-bit Python 3.11+, Node.js 20.19+ (or 22.12+), and Microsoft Word (optional, for highest-fidelity DOCX-to-PDF output).
 
 ```powershell
-git clone https://github.com/<kullanici>/Kotanizer.git
+git clone https://github.com/tilikumotp/Kotanizer.git
 cd Kotanizer
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
@@ -39,7 +39,7 @@ The script builds the frontend, runs PyInstaller with `packaging/Kotanizer.spec`
 
 ### Local inference setup
 
-The app never downloads a model or uploads documents automatically. Configure the following optional environment variables (prefix `KOTANIZER_`) or set them in a `.env` file:
+The app never uploads documents anywhere. Embeddings come from the bundled Model2Vec model, so search and clustering need no network access. The only network access is a one-time download of the Turkish OCR recognition model (~73 MB from ModelScope) the first time the v3 OCR route needs it; set `OCR_ALLOW_DOWNLOAD=0` to forbid that download and keep OCR fully offline (OCR then uses the legacy engine, which supports Chinese/English only, or stays disabled). Configure the following optional environment variables (prefix `KOTANIZER_`) or set them in a `.env` file:
 
 | Name | Default | Meaning |
 | --- | --- | --- |
@@ -72,7 +72,7 @@ With an ONNX file and its matching tokenizer present locally, Windows initialize
 * **PDF:** PyMuPDF extracts text blocks and detects headings using page font-size distributions; metadata and first-page typography inform title inference. Native vector tables are searched only on pages containing vector drawings, avoiding the expensive table-finder pass on ordinary text-only pages. Embedded rasters are recorded as `FigureNode` metadata (full-page scan backgrounds, tiny rasters and per-page repeated logos are filtered out). Encrypted PDFs are reported as inaccessible. A textless, image-only PDF falls back to OCR (RapidOCR; Turkish uses the PP-OCRv6 recognition route, pages are preprocessed and near-empty pages are skipped, per-page results are cached under `<DATA_DIR>\ocr_cache`); OCR is not represented as successful text extraction.
 * **DOCX:** `python-docx` reads body XML order so tables remain interleaved with paragraphs, maps heading styles and list indentation, extracts explicit page breaks and reads Office Math text.
 * **PPTX:** `python-pptx` retains slide order/title, bullet depth, tables and speaker notes.
-* **Markdown/TXT:** the parser retains headings, paragraphs, lists, pipe tables, fenced code and display equations without requiring Pandoc.
+* **Markdown/TXT:** the parser retains headings, paragraphs, lists, pipe tables, fenced code and display equations without requiring Pandoc (Pandoc is optional and only used for richer HTML conversion output).
 
 The shared term heuristics recognize headings, `Tanım:`, `Definition:`, `Theorem:` and patterns such as “X nedir” / “X is defined as”. Ordinal patterns include Turkish and English lesson/week/chapter/module/topic/part/lab words with Arabic or Roman numbers and date signals. Hash-keyed AST JSON and optional vector BLOBs are persisted in SQLite.
 
@@ -86,7 +86,7 @@ The document vector is weighted pooled from `title + headings + defined terms`, 
 
 `v_d = 0.45 × v_structure + 0.35 × v_intro + 0.20 × v_body`.
 
-For sets with fewer than 20 documents, average-linkage agglomerative clustering uses precomputed cosine distances and a `0.35` distance threshold; this avoids the slow UMAP/Numba initialization and unstable projections on very small sets. For `N >= 20`, the pipeline runs UMAP with `n_neighbors=min(15,N-1)`, `n_components=min(5,N-2)`, cosine metric and seed `42`; HDBSCAN then uses `min_cluster_size=2`, Euclidean distance and EOM selection. Folder names come from high-scoring heading bigrams/trigrams, normalized to safe ASCII names. HDBSCAN noise is preserved as a separate unassigned group.
+For sets with fewer than 20 documents, average-linkage agglomerative clustering uses precomputed cosine distances and a `0.35` distance threshold; this avoids dimensionality-reduction overhead and unstable projections on very small sets. For `N >= 20`, the pipeline centers the vectors, reduces them with PCA (`n_components=min(20, n_features)`, seed `42`) and runs HDBSCAN with `min_cluster_size=3`, Euclidean distance and EOM selection. PCA replaced UMAP to keep numba/llvmlite (~115 MB) out of the installer. Folder names come from high-scoring heading bigrams/trigrams, normalized to safe ASCII names. HDBSCAN noise is preserved as a separate unassigned group.
 
 ### Prerequisite DAG and lesson order
 
@@ -106,7 +106,7 @@ This is a reviewable heuristic, not a guarantee of pedagogical correctness. The 
 
 ### Conversion and study-book compiler
 
-Targets are PDF, DOCX, Markdown, HTML and TXT; PDF, DOCX, PPTX, Markdown and TXT are accepted as sources. PDF-to-DOCX first tries `pdf2docx` and falls back to the AST writer. DOCX-to-PDF uses Microsoft Word COM on Windows when available, otherwise a local PyMuPDF writer. The fallback prioritizes readable text and structural elements over identical source-page geometry. AST serializers retain headings, tables, lists, code and extracted equations.
+Targets are PDF, DOCX, Markdown, HTML and TXT; PDF, DOCX, PPTX, Markdown and TXT are accepted as sources. PDF-to-DOCX first tries `pdf2docx` and falls back to the AST writer. DOCX-to-PDF uses Microsoft Word COM on Windows when available, otherwise a local PyMuPDF writer. HTML output uses Pandoc when it is installed and falls back to a pure-Python serializer otherwise. The fallback prioritizes readable text and structural elements over identical source-page geometry. AST serializers retain headings, tables, lists, code and extracted equations.
 
 The study-book compiler consumes an explicit ordered path list. DOCX output contains a Word-updatable TOC field; PDF output contains a cover, linked contents entries and a PDF outline/TOC. Existing outputs and outputs that match an input source are rejected rather than overwritten.
 

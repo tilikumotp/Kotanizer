@@ -20,3 +20,4 @@ packaging/build_log.txt
 
 # Agent tooling caches
 .serena/
+repomix-output.xml

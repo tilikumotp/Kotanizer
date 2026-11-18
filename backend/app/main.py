@@ -22,6 +22,7 @@ from loguru import logger
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app.config import settings
 from app.converters.book_compiler import BookCompiler
@@ -154,6 +155,13 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title=settings.app_name, version="0.1.0", lifespan=lifespan)
+# DNS-rebinding defence: a page served from an attacker domain that resolves to
+# 127.0.0.1 still sends its own domain in the Host header; only loopback names pass.
+# "testserver" is Starlette's TestClient host and cannot resolve from a browser.
+app.add_middleware(
+    TrustedHostMiddleware,
+    allowed_hosts=["127.0.0.1", "localhost", "testserver"],
+)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -826,6 +834,10 @@ _MIME_BY_EXT = {
     ".webp": "image/webp",
 }
 
+# Extensions shell-open is allowed to launch. A malicious same-origin page must not
+# turn /api/open-file into an arbitrary executable launcher (os.startfile runs .exe).
+_OPENABLE_EXTENSIONS = frozenset(_MIME_BY_EXT) | {".html", ".htm"}
+
 
 @app.get("/api/raw-file")
 async def get_raw_file(path: str = Query(..., description="Absolute path to the document")) -> FileResponse:
@@ -1126,6 +1138,11 @@ def open_file(request: OpenFileRequest) -> dict[str, str]:
             if request.reveal_in_folder:
                 _reveal_in_explorer_windows(resolved)
             else:
+                if resolved.suffix.lower() not in _OPENABLE_EXTENSIONS:
+                    raise HTTPException(
+                        status_code=415,
+                        detail=f"Bu dosya türü açılamaz: {resolved.suffix or '(uzantısız)'}",
+                    )
                 os.startfile(str(resolved))  # type: ignore[attr-defined]
         return {"status": "opened", "path": str(resolved)}
     except OSError as exc:

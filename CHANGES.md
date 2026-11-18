@@ -56,8 +56,7 @@ tek klasörde birleştirdi. Kök nedenler ve düzeltmeler (`backend/app/intellig
 
 ## 2026-11-11 — Türkçe OCR, Kitaplık araması ve görsel (figure) desteği
 
-Bu sürüm onaylı araştırma maddeleri **1.1**, **1.2** ve **1.3**'ü uygular. Kaynak yedeği:
-`T:\Kotanizer\backups\kotanizer-src-2026-11-10.tar.gz` (değişiklikten önce alındı).
+Bu sürüm onaylı araştırma maddeleri **1.1**, **1.2** ve **1.3**'ü uygular. Değişiklikten önce kaynak ağacının yedeği alındı.
 
 ### ⚠️ Tek seferlik önbellek sıfırlaması
 

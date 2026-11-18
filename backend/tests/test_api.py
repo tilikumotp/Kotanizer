@@ -182,3 +182,17 @@ def test_library_reindex_rebuilds_fts_projection(client: TestClient, tmp_path: P
 
     after = client.get("/api/library").json()
     assert after["status"]["needs_reindex"] is False
+
+
+def test_open_file_rejects_non_document_extensions(client: TestClient, tmp_path: Path) -> None:
+    """os.startfile must never launch an arbitrary executable via the local API."""
+    executable = tmp_path / "payload.exe"
+    executable.write_bytes(b"MZ")
+    response = client.post("/api/open-file", json={"path": str(executable)})
+    assert response.status_code == 415
+
+
+def test_foreign_host_header_is_rejected(client: TestClient) -> None:
+    """DNS rebinding: a page on an attacker domain resolving to 127.0.0.1 sends its own Host."""
+    response = client.get("/api/health", headers={"host": "evil.example"})
+    assert response.status_code == 400

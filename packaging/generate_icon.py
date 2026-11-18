@@ -71,7 +71,7 @@ def create_kotanizer_icon(size: int) -> Image.Image:
 
 
 def main():
-    assets_dir = Path(r"T:\Kotanizer\kotanizer\packaging\assets")
+    assets_dir = Path(__file__).resolve().parent / "assets"
     assets_dir.mkdir(parents=True, exist_ok=True)
     icon_path = assets_dir / "app_icon.ico"
 
