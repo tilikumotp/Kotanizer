@@ -12,8 +12,9 @@
   yalnızca HTML çıktısında ve isteğe bağlı olduğu netleştirildi.
 * **README:** Ürün sayfası olarak yeniden yazıldı (karanlık/açık banner, rozetler,
   ekran görüntüleri, indirme tablosu, gizlilik, derleme, yapılandırma, proje
-  düzeni, bilinen sınırlar). Algoritma ve API ayrıntıları
-  `docs/ARCHITECTURE.md` dosyasına taşındı.
+  düzeni, bilinen sınırlar). Türkçe ana sayfa `README.md`, İngilizce sürüm
+  `README.en.md`; iki dosya karşılıklı dil bağlantısı taşır. Algoritma ve API
+  ayrıntıları `docs/ARCHITECTURE.md` dosyasına taşındı.
 * **Marka görselleri:** `packaging/generate_brand_assets.py` uygulama ikonunun
   geometrisinden banner, logo ve sosyal önizleme üretir.
 * **Test rehberi:** `docs/TESTING.md` — kurulum, denenecek akışlar, log konumu ve

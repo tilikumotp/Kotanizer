@@ -1,141 +1,146 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/hero-dark.png">
-    <img alt="Kotanizer — local-first document organizer and converter for Windows" src="docs/screenshots/hero-light.png" width="100%">
+    <img alt="Kotanizer — Windows için yerel öncelikli belge düzenleyici ve dönüştürücü" src="docs/screenshots/hero-light.png" width="100%">
   </picture>
 </p>
 
 <p align="center">
-  <a href="https://github.com/tilikumotp/Kotanizer/releases"><b>Download</b></a> ·
-  <a href="#screenshots">Screenshots</a> ·
-  <a href="#how-it-works">How it works</a> ·
-  <a href="#build-from-source">Build from source</a> ·
-  <a href="docs/ARCHITECTURE.md">Architecture</a>
+  <b>Türkçe</b> · <a href="README.en.md">English</a>
 </p>
 
 <p align="center">
-  <img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0B0F19?style=flat-square&logo=windows11&logoColor=38BDF8">
-  <img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white">
-  <img alt="React" src="https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=0B0F19">
-  <img alt="Runs offline" src="https://img.shields.io/badge/Runs-offline-22C55E?style=flat-square">
-  <img alt="MIT license" src="https://img.shields.io/badge/License-MIT-6366F1?style=flat-square">
+  <a href="https://github.com/tilikumotp/Kotanizer/releases"><b>İndir</b></a> ·
+  <a href="#ekran-görüntüleri">Ekran Görüntüleri</a> ·
+  <a href="#nasıl-çalışır">Nasıl Çalışır</a> ·
+  <a href="#kaynaktan-derleme">Kaynaktan Derleme</a> ·
+  <a href="docs/ARCHITECTURE.md">Mimari</a>
 </p>
 
-Kotanizer is a Windows desktop app for study material that has outgrown its
-folders. Point it at a directory of PDFs, DOCX, PPTX, Markdown and text files and
-it parses them, groups them by topic, proposes a study order, flags duplicate
-versions and missing steps, converts between formats, and can compile an ordered
-set into a single study book.
+<p align="center">
+  <img alt="Windows 10 ve 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0B0F19?style=flat-square&logo=windows11&logoColor=38BDF8">
+  <img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white">
+  <img alt="React" src="https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=0B0F19">
+  <img alt="Çevrimdışı çalışır" src="https://img.shields.io/badge/Runs-offline-22C55E?style=flat-square">
+  <img alt="MIT lisansı" src="https://img.shields.io/badge/License-MIT-6366F1?style=flat-square">
+</p>
 
-Every file move is staged as a dry-run plan, verified against SHA-256 hashes, and
-can be rolled back as one batch. Documents and derived data never leave the
-machine.
+Kotanizer, klasörlerine sığmayan ders malzemesi için bir Windows masaüstü
+uygulaması. Bir klasördeki PDF, DOCX, PPTX, Markdown ve metin dosyalarını okur;
+konularına göre gruplar, çalışma sırası önerir, yinelenen sürümleri ve eksik
+adımları işaretler, formatlar arasında dönüştürür ve sıralı bir seti tek bir
+çalışma kitabına derleyebilir.
 
-## Screenshots
+Her dosya taşıma işlemi önce kuru çalıştırma planı olarak hazırlanır, SHA-256 ile
+doğrulanır ve tek bir batch olarak geri alınabilir. Belgeler ve türetilmiş veriler
+cihazdan çıkmaz.
+
+## Ekran Görüntüleri
 
 <table>
   <tr>
     <td width="50%">
-      <img src="docs/screenshots/polished-dark.png" alt="Smart Organizer in dark mode">
-      <p align="center"><sub><b>Smart Organizer</b> — choose a folder, scan, review the proposed groups</sub></p>
+      <img src="docs/screenshots/polished-dark.png" alt="Akıllı Düzenleyici, karanlık tema">
+      <p align="center"><sub><b>Akıllı Düzenleyici</b> — klasörü seç, tara, önerilen grupları incele</sub></p>
     </td>
     <td width="50%">
-      <img src="docs/screenshots/polished-main.png" alt="Smart Organizer in light mode">
-      <p align="center"><sub>The same workspace in light mode</sub></p>
+      <img src="docs/screenshots/polished-main.png" alt="Akıllı Düzenleyici, açık tema">
+      <p align="center"><sub>Aynı çalışma alanı, açık tema</sub></p>
     </td>
   </tr>
   <tr>
     <td width="50%">
-      <img src="docs/screenshots/polished-history.png" alt="Transaction history with rollback">
-      <p align="center"><sub><b>Transaction history</b> — every applied batch, reversible in one click</sub></p>
+      <img src="docs/screenshots/polished-history.png" alt="Geri alma destekli işlem geçmişi">
+      <p align="center"><sub><b>İşlem Geçmişi</b> — uygulanan her batch, tek tıkla geri alınabilir</sub></p>
     </td>
     <td width="50%">
-      <img src="docs/screenshots/polished-modal-dark.png" alt="Native folder picker">
-      <p align="center"><sub><b>Folder picker</b> — native drives, quick access and per-folder filtering</sub></p>
+      <img src="docs/screenshots/polished-modal-dark.png" alt="Klasör seçici">
+      <p align="center"><sub><b>Klasör seçici</b> — sürücüler, hızlı erişim ve klasör içi filtreleme</sub></p>
     </td>
   </tr>
 </table>
 
-## Download
+## İndir
 
-| File | Size | Notes |
+| Dosya | Boyut | Not |
 | --- | --- | --- |
-| [`Kotanizer-Setup.exe`](https://github.com/tilikumotp/Kotanizer/releases) | 341.8 MB | Per-user installer (Inno Setup) |
-| [`Kotanizer-Windows-x64.zip`](https://github.com/tilikumotp/Kotanizer/releases) | 364 MB | Portable; extract and run `Kotanizer.exe` |
+| [`Kotanizer-Setup.exe`](https://github.com/tilikumotp/Kotanizer/releases) | 341,8 MB | Kullanıcı bazlı kurulum (Inno Setup) |
+| [`Kotanizer-Windows-x64.zip`](https://github.com/tilikumotp/Kotanizer/releases) | 364 MB | Taşınabilir; arşivi aç ve `Kotanizer.exe` çalıştır |
 
-Requirements: Windows 10 or 11, 64-bit. Microsoft Word is optional and only used
-for the highest-fidelity DOCX → PDF route. Both bundles ship the Model2Vec
-embedding model, so semantic search and clustering work out of the box.
+Gereksinimler: Windows 10 veya 11, 64-bit. Microsoft Word isteğe bağlıdır ve
+yalnızca en yüksek sadakatli DOCX → PDF yolunda kullanılır. Her iki paket de
+Model2Vec gömme modelini içerir; anlamsal arama ve kümeleme kutudan çıktığı gibi
+çalışır.
 
 > [!WARNING]
-> The installer is not code-signed. Windows SmartScreen will show *Windows
-> protected your PC* on first run. Choose **More info → Run anyway**, then verify
-> the download against the SHA-256 published in the
-> [release notes](docs/RELEASE_NOTES_v1.0.0.md).
+> Kurulumcu kod imzalı değil. Windows, ilk çalıştırmada *Windows protected your
+> PC* uyarısını gösterir. **More info → Run anyway** seçeneğini kullan ve indirdiğin
+> dosyayı [sürüm notlarındaki](docs/RELEASE_NOTES_v1.0.0.md) SHA-256 değeriyle
+> karşılaştır.
 
-## What it does
+## Neler yapar
 
-**Smart Organizer.** Scans a folder recursively, parses each document into one
-shared AST, embeds the text locally and clusters the corpus by topic. Folder
-names are generated from the material's own headings. Existing folders can be
-kept as seeds instead of being rebuilt from scratch.
+**Akıllı Düzenleyici.** Klasörü alt klasörleriyle tarar, her belgeyi tek bir ortak
+AST'ye ayrıştırır, metni yerelde gömer ve korpusu konularına göre kümelendirir.
+Klasör adları malzemenin kendi başlıklarından üretilir. Mevcut klasörler sıfırdan
+yeniden kurulmak yerine başlangıç noktası olarak korunabilir.
 
-**Study order and gaps.** Within each topic, a weighted directed graph orders
-documents from introductory to advanced using explicit lesson numbering, concept
-overlap and complexity signals. The UI shows the inferred gaps and the edge
-weights behind the order.
+**Çalışma sırası ve eksikler.** Her konu içinde ağırlıklı yönlü bir graf,
+belgeleri açık ders numaralandırması, kavram örtüşmesi ve karmaşıklık sinyalleriyle
+başlangıçtan ileri seviyeye sıralar. Arayüz, çıkarılan eksikleri ve sıralamanın
+arkasındaki kenar ağırlıklarını gösterir.
 
-**Duplicates.** Near-identical files are paired by embedding similarity and
-paragraph-level overlap, with a recommendation for which version to keep.
+**Yinelenenler.** Birbirine çok yakın dosyalar gömme benzerliği ve paragraf
+düzeyinde örtüşmeyle eşleştirilir; hangi sürümün tutulacağı önerilir.
 
-**Kitaplık.** A persistent corpus with Turkish-aware full-text search (SQLite
-FTS5 BM25), dense semantic search and a hybrid reciprocal-rank fusion of both.
+**Kitaplık.** Kalıcı korpus üzerinde Türkçe harf katlamalı tam metin arama (SQLite
+FTS5 BM25), anlamsal arama ve ikisinin hibrit reciprocal-rank birleşimi.
 
-**Converter and compiler.** PDF, DOCX, PPTX, Markdown and TXT inputs; PDF, DOCX,
-Markdown, HTML and TXT outputs. An ordered set can be compiled into a study book
-with a Word-updatable table of contents or a linked PDF outline.
+**Dönüştürücü ve derleyici.** Girdi: PDF, DOCX, PPTX, Markdown, TXT. Çıktı: PDF,
+DOCX, Markdown, HTML, TXT. Sıralı bir set, Word'de güncellenebilir içindekiler
+alanı veya bağlantılı PDF ana hatlarıyla tek bir çalışma kitabına derlenebilir.
 
-**Reversible file operations.** The planner resolves every path beneath the
-selected root, verifies hashes, rejects collisions, and returns a reviewable tree.
-Execution re-verifies each file immediately before an atomic rename. Batches are
-logged in SQLite and can be reversed in LIFO order; individual moves can be
-unchecked before applying.
+**Geri alınabilir dosya işlemleri.** Planlayıcı her yolu seçilen kökün altına
+çözer, hash'leri doğrular, çakışmaları reddeder ve incelenebilir bir ağaç döner.
+Uygulama, her dosyayı atomik yeniden adlandırmadan hemen önce yeniden doğrular.
+Batch'ler SQLite'a kaydedilir ve LIFO sırasıyla geri alınabilir; tek tek taşımalar
+uygulanmadan önce işaretten çıkarılabilir.
 
-## How it works
+## Nasıl çalışır
 
 ```
-select folder  →  scan & parse  →  embed & cluster  →  review  →  dry-run plan  →  apply  |  roll back
+klasör seç  →  tara ve ayrıştır  →  göm ve kümelendir  →  incele  →  kuru plan  →  uygula  |  geri al
 ```
 
-1. **Scan.** Supported documents are parsed four at a time. Unreadable files are
-   logged and skipped rather than aborting the scan.
-2. **Analyze.** Vectors are built from structure, opening paragraphs and body
-   text, then clustered with HDBSCAN (or agglomerative clustering for small
-   sets). Prerequisite edges and duplicate pairs are computed in the same pass.
-3. **Review.** Rename groups, reorder documents, pin files in place, filter moves
-   by extension or keyword, and choose which duplicate to keep.
-4. **Apply or revert.** Nothing touches the filesystem until the dry-run plan is
-   accepted. Every operation is hash-checked and logged.
+1. **Tara.** Desteklenen belgeler dörder dörder ayrıştırılır. Okunamayan dosyalar
+   taramayı durdurmaz; loglanır ve atlanır.
+2. **Analiz et.** Vektörler yapı, giriş paragrafları ve gövde metninden üretilir;
+   ardından HDBSCAN (küçük setlerde agglomerative kümeleme) ile gruplanır. Ön
+   koşul kenarları ve yinelenen çiftler aynı geçişte hesaplanır.
+3. **İncele.** Grupları yeniden adlandır, belgeleri sırala, dosyaları yerinde
+   sabitle, taşımaları uzantı veya anahtar sözcükle filtrele, hangi yinelenen
+   sürümün kalacağını seç.
+4. **Uygula veya geri al.** Kuru çalıştırma planı onaylanana kadar dosya
+   sistemine hiçbir şey dokunmaz. Her işlem hash ile kontrol edilir ve kaydedilir.
 
-The algorithms, their parameters and the API surface are documented in
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Algoritmalar, parametreleri ve API yüzeyi
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) dosyasında (İngilizce) belgelenmiştir.
 
-## Privacy and safety
+## Gizlilik ve güvenlik
 
-* The service binds to loopback only. `TrustedHostMiddleware` accepts
-  `127.0.0.1` and `localhost`, which closes DNS-rebinding access from a browser
-  page on another domain.
-* `/api/open-file` launches only document, image and `.html` extensions, so the
-  local API cannot be used as an arbitrary executable launcher.
-* No document, embedding or query is uploaded anywhere, and there is no
-  telemetry.
-* The only network access is a one-time download of the Turkish OCR recognition
-  model (~73 MB from ModelScope) the first time the v3 OCR route needs it. Set
-  `OCR_ALLOW_DOWNLOAD=0` to forbid it and keep OCR fully offline.
+* Servis yalnızca loopback'e bağlanır. `TrustedHostMiddleware` yalnızca
+  `127.0.0.1` ve `localhost` ana bilgisayar adlarını kabul eder; bu, başka bir
+  alan adındaki sayfanın DNS rebinding ile erişmesini kapatır.
+* `/api/open-file` yalnızca belge, görsel ve `.html` uzantılarını açar; yerel API
+  rastgele çalıştırılabilir dosya başlatmak için kullanılamaz.
+* Hiçbir belge, gömme vektörü veya sorgu bir yere yüklenmez; telemetri yoktur.
+* Tek ağ erişimi, v3 OCR yolunun ilk kez ihtiyaç duyduğunda Türkçe OCR tanıma
+  modelini (~73 MB, ModelScope) bir kez indirmesidir. `OCR_ALLOW_DOWNLOAD=0`
+  ayarı bu indirmeyi yasaklar ve OCR'ı tamamen çevrimdışı tutar.
 
-## Build from source
+## Kaynaktan derleme
 
-Requirements: 64-bit Python 3.11+, and Node.js 20.19+ or 22.12+.
+Gereksinimler: 64-bit Python 3.11+ ve Node.js 20.19+ veya 22.12+.
 
 ```powershell
 git clone https://github.com/tilikumotp/Kotanizer.git
@@ -150,114 +155,117 @@ cd ..
 .\.venv\Scripts\python.exe backend\run_desktop.py
 ```
 
-The launcher starts FastAPI on `127.0.0.1:8765` and opens the built React UI in a
-native `pywebview` window. For frontend development, run `python run_desktop.py`
-from `backend` and `npm run dev` from `frontend`; Vite proxies API and WebSocket
-requests. `python run_desktop.py --browser` uses the system browser instead of
-pywebview. Production assets in `frontend/dist` are served by FastAPI.
+Başlatıcı FastAPI'yi `127.0.0.1:8765` üzerinde ayağa kaldırır ve derlenmiş React
+arayüzünü yerel bir `pywebview` penceresinde açar. Arayüz geliştirmesi için
+`backend` içinden `python run_desktop.py`, `frontend` içinden `npm run dev`
+çalıştırın; Vite API ve WebSocket isteklerini yönlendirir.
+`python run_desktop.py --browser` pywebview yerine sistem tarayıcısını kullanır.
+`frontend/dist` içindeki üretim dosyaları FastAPI tarafından sunulur.
 
-Tests live in `backend/tests`:
+Testler `backend/tests` altındadır:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest backend\tests -q
 ```
 
-### Build the installer
+### Kurulumcuyu derle
 
-The packaging script builds the frontend, runs PyInstaller with
-`packaging/Kotanizer.spec` and compiles `packaging/output/Kotanizer-Setup.exe`.
-It requires [Inno Setup 6](https://jrsoftware.org/isinfo.php).
+Paketleme betiği arayüzü derler, `packaging/Kotanizer.spec` ile PyInstaller
+çalıştırır ve `packaging/output/Kotanizer-Setup.exe` dosyasını üretir. Betik
+[Inno Setup 6](https://jrsoftware.org/isinfo.php) gerektirir.
 
 ```powershell
 .\.venv\Scripts\python.exe packaging\build_package.py
 ```
 
-README artwork is generated the same way:
+README görselleri de aynı yolla üretilir:
 
 ```powershell
 .\.venv\Scripts\python.exe packaging\generate_icon.py
 .\.venv\Scripts\python.exe packaging\generate_brand_assets.py
 ```
 
-## Configuration
+## Yapılandırma
 
-The app works without configuration. To override defaults, set environment
-variables with the `KOTANIZER_` prefix or place them in a `.env` file.
+Uygulama yapılandırma olmadan çalışır. Varsayılanları değiştirmek için
+`KOTANIZER_` önekli ortam değişkenlerini tanımlayın veya bir `.env` dosyasına
+yazın.
 
 <details>
-<summary><b>Environment variables</b></summary>
+<summary><b>Ortam değişkenleri</b></summary>
 
-| Name | Default | Meaning |
+| Ad | Varsayılan | Anlamı |
 | --- | --- | --- |
-| `DATA_DIR` | `%LOCALAPPDATA%\Kotanizer` | Local database and model directory |
-| `DATABASE_PATH` | `<DATA_DIR>\kotanizer.sqlite3` | SQLite path override |
-| `MODEL_ID` | `intfloat/multilingual-e5-small` | Tokenizer model ID matching the ONNX export |
-| `ONNX_MODEL_PATH` | `<DATA_DIR>\models\model.onnx` when present | Local token-embedding ONNX model |
-| `ENABLE_LLM_TIEBREAKER` | `false` | Enable local JSON-constrained ordering tie-breaks |
-| `OLLAMA_BASE_URL` | unset | Local OpenAI-compatible endpoint, e.g. `http://127.0.0.1:11434/v1` |
-| `OLLAMA_MODEL` | `qwen2.5:3b` | Model served by Ollama or llama.cpp |
-| `OCR_MAX_PAGES` | `15` | Scanned-PDF OCR page limit (`0` disables OCR) |
-| `OCR_DPI` | `150` | DPI of the raster pass used by the OCR fallback |
-| `OCR_LANG` | `tr` | RapidOCR recognition language; `tr` selects the PP-OCRv6 medium route |
-| `OCR_PREPROCESS` | `true` | Grayscale + percentile autocontrast before OCR rasters |
-| `OCR_BLANK_SKIP` | `true` | Skip OCR on near-empty pages (ink fraction below 0.4%) |
-| `OCR_ENGINE` | `auto` | `auto`, `rapidocr` (v3 pack) or `legacy` (ch/en only) |
-| `OCR_ALLOW_DOWNLOAD` | `true` | Allow the one-time Turkish OCR model download |
-| `FIGURES_MIN_SIDE` | `96` | Rasters whose smaller side is below this are dropped |
-| `FIGURES_MAX_PER_DOC` | `100` | Maximum figures kept per document (largest first) |
-| `FIGURES_REPEAT_RATIO` | `0.4` | Digests repeating on more than this share of pages are treated as logos |
+| `DATA_DIR` | `%LOCALAPPDATA%\Kotanizer` | Yerel veritabanı ve model dizini |
+| `DATABASE_PATH` | `<DATA_DIR>\kotanizer.sqlite3` | SQLite yolunu geçersiz kılar |
+| `MODEL_ID` | `intfloat/multilingual-e5-small` | ONNX dışa aktarımıyla eşleşen tokenizer model kimliği |
+| `ONNX_MODEL_PATH` | varsa `<DATA_DIR>\models\model.onnx` | Yerel token-gömme ONNX modeli |
+| `ENABLE_LLM_TIEBREAKER` | `false` | Yerel, JSON kısıtlı sıralama eşitliği çözümünü açar |
+| `OLLAMA_BASE_URL` | tanımsız | Yerel OpenAI uyumlu uç nokta, ör. `http://127.0.0.1:11434/v1` |
+| `OLLAMA_MODEL` | `qwen2.5:3b` | Ollama veya llama.cpp tarafından sunulan model |
+| `OCR_MAX_PAGES` | `15` | Taranmış PDF OCR sayfa sınırı (`0` OCR'ı kapatır) |
+| `OCR_DPI` | `150` | OCR geri dönüşünün raster geçişinde DPI |
+| `OCR_LANG` | `tr` | RapidOCR tanıma dili; `tr`, PP-OCRv6 medium yolunu seçer |
+| `OCR_PREPROCESS` | `true` | OCR rasterlarından önce gri ton + yüzdelik otomatik kontrast |
+| `OCR_BLANK_SKIP` | `true` | Neredeyse boş sayfalarda OCR'ı atlar (mürekkep oranı %0,4 altı) |
+| `OCR_ENGINE` | `auto` | `auto`, `rapidocr` (v3 paketi) veya `legacy` (yalnızca ç/en) |
+| `OCR_ALLOW_DOWNLOAD` | `true` | Tek seferlik Türkçe OCR modeli indirmesine izin verir |
+| `FIGURES_MIN_SIDE` | `96` | Kısa kenarı bunun altında olan görseller çıkarılır |
+| `FIGURES_MAX_PER_DOC` | `100` | Belge başına tutulan en fazla görsel (en büyükten başlayarak) |
+| `FIGURES_REPEAT_RATIO` | `0.4` | Sayfaların bu oranından fazlasında tekrar eden görseller logo/filigran sayılır |
 
 </details>
 
-With an ONNX file and its matching tokenizer present locally, Windows
-initializes `DmlExecutionProvider` first (DirectML works with supported NVIDIA,
-AMD and Intel GPUs) and falls back to `CPUExecutionProvider`. Without ONNX assets
-a deterministic hashing vectorizer keeps the pipeline runnable; it is a lexical
-fallback, not equivalent to multilingual neural embeddings, and is reported once
-at INFO level. The active provider is emitted with the analysis-complete
-WebSocket event.
+ONNX dosyası ve eşleşen tokenizer yerelde bulunduğunda Windows önce
+`DmlExecutionProvider` başlatır (DirectML destekli NVIDIA, AMD ve Intel GPU'larla
+çalışır), ardından `CPUExecutionProvider`'a düşer. ONNX varlıkları yoksa
+deterministik bir hashing vektörleştirici hattı çalışır durumda tutar; bu sözcüksel
+bir geri dönüştür, çok dilli nöral gömmelerle eşdeğer değildir ve INFO
+seviyesinde bir kez bildirilir. Seçilen sağlayıcı, analiz tamamlandı WebSocket
+olayıyla birlikte gönderilir.
 
-## Project layout
+## Proje düzeni
 
 ```
 backend/
   app/
-    main.py          FastAPI routes, WebSocket progress, lifespan
-    models/          Document AST and API schemas
-    parsers/         PDF, DOCX, PPTX, Markdown and text parsers
-    intelligence/    Embeddings, clustering, sequencing, gap and duplicate detection
-    filesystem/      Planner, transaction manager, rollback
-    converters/      Format converters and study-book compiler
-    database/        SQLite schema, repository, FTS5 projection
+    main.py          FastAPI rotaları, WebSocket ilerlemesi, lifespan
+    models/          Belge AST'si ve API şemaları
+    parsers/         PDF, DOCX, PPTX, Markdown ve metin ayrıştırıcıları
+    intelligence/    Gömmeler, kümeleme, sıralama, eksik ve yinelenen tespiti
+    filesystem/      Planlayıcı, işlem yöneticisi, geri alma
+    converters/      Format dönüştürücüleri ve çalışma kitabı derleyicisi
+    database/        SQLite şeması, repository, FTS5 projeksiyonu
   tests/
-  models/model2vec/  Bundled static embedding model
+  models/model2vec/  Paketlenmiş statik gömme modeli
 frontend/
-  src/               React UI (Vite)
-packaging/           PyInstaller spec, Inno Setup script, asset generators
-docs/                Architecture, release notes, screenshots, usability review
+  src/               React arayüzü (Vite)
+packaging/           PyInstaller spec, Inno Setup betiği, görsel üreticileri
+docs/                Mimari, sürüm notları, ekran görüntüleri, kullanılabilirlik raporu
 ```
 
-## Documentation
+## Dokümantasyon
 
-* [Architecture](docs/ARCHITECTURE.md) — AST, clustering, sequencing, transactions and the local API
-* [Release notes v1.0.0](docs/RELEASE_NOTES_v1.0.0.md) — assets, SHA-256 hashes and SmartScreen notes
-* [Testing guide](docs/TESTING.md) — install, what to try and where the logs live (Turkish)
-* [Usability review](docs/KULLANILABILIRLIK_RAPORU.md) — findings from a real corpus run (Turkish)
-* [Changes](CHANGES.md) — implementation history
+* [Mimari](docs/ARCHITECTURE.md) — AST, kümeleme, sıralama, işlemler ve yerel API (İngilizce)
+* [Sürüm notları v1.0.0](docs/RELEASE_NOTES_v1.0.0.md) — dosyalar, SHA-256 ve SmartScreen notları (İngilizce)
+* [Test rehberi](docs/TESTING.md) — kurulum, denenecek akışlar ve log konumu
+* [Kullanılabilirlik raporu](docs/KULLANILABILIRLIK_RAPORU.md) — gerçek korpus koşusunun bulguları
+* [Değişiklikler](CHANGES.md) — uygulama geçmişi
 
-## Known limitations
+## Bilinen sınırlar
 
-* Windows only: the shell uses `pywebview`, Word COM and native shell integration.
-* The installer is unsigned, so SmartScreen warns on first run.
-* OCR reads at most 15 scanned pages per document by default; raise
-  `OCR_MAX_PAGES` for whole scanned books.
-* Clustering and sequencing are reviewable heuristics, not guarantees. On the
-  verified 464-document corpus, clustering produced 35 groups but silhouette
-  scores stay low; a labelled evaluation set is still missing.
-* Scan, analysis and the dry-run plan are verified on a real 464-document
-  corpus. Applying and rolling back a large batch is covered by tests but has not
-  yet been exercised end to end on that corpus.
+* Yalnızca Windows: arayüz kabuğu `pywebview`, Word COM ve yerel shell
+  entegrasyonu kullanır.
+* Kurulumcu imzasız olduğu için SmartScreen ilk çalıştırmada uyarır.
+* OCR, varsayılan olarak belge başına en fazla 15 taranmış sayfa okur; taranmış
+  kitapların tamamı için `OCR_MAX_PAGES` artırılmalıdır.
+* Kümeleme ve sıralama, incelenebilir sezgisel yöntemlerdir; garanti değildir.
+  Doğrulanan 464 belgelik korpusta 35 grup üretildi ancak silhouette skorları
+  düşük kaldı; etiketli bir değerlendirme seti hâlâ yok.
+* Tarama, analiz ve kuru çalıştırma planı gerçek 464 belgelik korpusta doğrulandı.
+  Büyük bir batch'in uygulanması ve geri alınması testlerle kapsanıyor ancak aynı
+  korpusta uçtan uca denenmedi.
 
-## License
+## Lisans
 
-MIT — see [LICENSE](LICENSE).
+MIT — bkz. [LICENSE](LICENSE).
