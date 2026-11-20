@@ -241,6 +241,7 @@ docs/                Architecture, release notes, screenshots, usability review
 
 * [Architecture](docs/ARCHITECTURE.md) — AST, clustering, sequencing, transactions and the local API
 * [Release notes v1.0.0](docs/RELEASE_NOTES_v1.0.0.md) — assets, SHA-256 hashes and SmartScreen notes
+* [Testing guide](docs/TESTING.md) — install, what to try and where the logs live (Turkish)
 * [Usability review](docs/KULLANILABILIRLIK_RAPORU.md) — findings from a real corpus run (Turkish)
 * [Changes](CHANGES.md) — implementation history
 

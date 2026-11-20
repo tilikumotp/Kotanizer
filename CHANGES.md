@@ -1,5 +1,24 @@
 # Kotanizer — Change Log
 
+## 2026-11-19 — GitHub sürümü: güvenlik sertleştirmesi ve ürün sayfası
+
+* **Güvenlik:** `TrustedHostMiddleware` yalnızca `127.0.0.1`, `localhost` ve
+  `testserver` ana bilgisayar adlarını kabul eder (DNS rebinding koruması).
+  `/api/open-file` artık belge, görsel ve `.html` uzantılarıyla sınırlı;
+  `os.startfile` üzerinden rastgele çalıştırılabilir dosya açılamaz. İkisi için
+  regresyon testi eklendi.
+* **Dokümantasyon dürüstlüğü:** Tek seferlik Türkçe OCR modeli indirmesi
+  belgelendi; PCA ve `min_cluster_size=3` gerçek değerleriyle yazıldı; Pandoc'un
+  yalnızca HTML çıktısında ve isteğe bağlı olduğu netleştirildi.
+* **README:** Ürün sayfası olarak yeniden yazıldı (karanlık/açık banner, rozetler,
+  ekran görüntüleri, indirme tablosu, gizlilik, derleme, yapılandırma, proje
+  düzeni, bilinen sınırlar). Algoritma ve API ayrıntıları
+  `docs/ARCHITECTURE.md` dosyasına taşındı.
+* **Marka görselleri:** `packaging/generate_brand_assets.py` uygulama ikonunun
+  geometrisinden banner, logo ve sosyal önizleme üretir.
+* **Test rehberi:** `docs/TESTING.md` — kurulum, denenecek akışlar, log konumu ve
+  kopya klasörde geri alma testi.
+
 ## 2026-11-12 — Otomatik düzenleyici: ders-serisi kümeler ve isimlandırma düzeltmesi
 
 Gerçek bir AÖF (Anadolu Üniversitesi Açıköğretim) klasöründe otomatik düzenleme

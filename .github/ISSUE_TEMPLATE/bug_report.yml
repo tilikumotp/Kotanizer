@@ -1,0 +1,58 @@
+name: Bug report
+description: Something in Kotanizer broke or behaved unexpectedly
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing Kotanizer. Please do not attach documents you cannot share.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+      placeholder: |
+        1. Selected the folder ...
+        2. Clicked Analyze ...
+        3. Expected ... but got ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Kotanizer version
+      description: Shown on the installer file name or in the app footer.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 23H2, 64-bit
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did it happen?
+      options:
+        - Scan or parsing
+        - Analysis (clustering, ordering, gaps, duplicates)
+        - Conversion or study-book compilation
+        - Dry-run plan, apply or rollback
+        - Library search
+        - Installation or startup
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log lines
+      description: |
+        From `%LOCALAPPDATA%\Kotanizer\logs\kotanizer.log`. Logs contain local file
+        paths, so redact anything you do not want to share.
+      render: text
+    validations:
+      required: false

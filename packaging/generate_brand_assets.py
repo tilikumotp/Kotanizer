@@ -66,13 +66,14 @@ def draw_pills(
     top: int,
     border: tuple[int, ...],
     text_color: tuple[int, ...],
+    canvas_width: int = WIDTH,
 ) -> None:
     height = 34
     padding = 16
     gap = 12
     widths = [text_width(label, font) + padding * 2 for label in labels]
     total = sum(widths) + gap * (len(labels) - 1)
-    x = (WIDTH - total) / 2
+    x = (canvas_width - total) / 2
     for label, width in zip(labels, widths, strict=True):
         draw.rounded_rectangle(
             [x, top, x + width, top + height],
@@ -122,12 +123,57 @@ def build_logo() -> Image.Image:
     return create_kotanizer_icon(512)
 
 
+def build_social() -> Image.Image:
+    """1280x640 card for Settings -> Social preview (GitHub renders it at 2:1)."""
+    palette = THEMES["dark"]
+    width, height = 1280, 640
+    canvas = Image.new("RGBA", (width, height), palette["bg"])
+    overlay = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    grid = ImageDraw.Draw(overlay)
+    for x in range(80, width, 80):
+        grid.line([(x, 0), (x, height)], fill=palette["grid"], width=1)
+    for y in range(80, height, 80):
+        grid.line([(0, y), (width, y)], fill=palette["grid"], width=1)
+    canvas.alpha_composite(overlay)
+
+    draw = ImageDraw.Draw(canvas)
+    icon_size = 120
+    canvas.alpha_composite(create_kotanizer_icon(icon_size), ((width - icon_size) // 2, 132))
+
+    title_font = load_font("seguisb.ttf", 76)
+    tagline_font = load_font("segoeui.ttf", 26)
+    pill_font = load_font("seguisb.ttf", 17)
+
+    draw.text((width / 2, 286), "Kotanizer", font=title_font, fill=palette["title"], anchor="mt")
+    draw.text(
+        (width / 2, 396),
+        "Local-first document organizer, converter and study-book compiler",
+        font=tagline_font,
+        fill=palette["muted"],
+        anchor="mt",
+    )
+
+    draw_pills(
+        draw,
+        ["Windows 10 / 11", "Runs offline", "MIT licensed"],
+        pill_font,
+        454,
+        palette["pill_border"],
+        palette["pill_text"],
+        canvas_width=width,
+    )
+    return canvas
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for theme in THEMES:
         path = OUT_DIR / f"hero-{theme}.png"
         build_hero(theme).save(path, optimize=True)
         print(f"Wrote {path}")
+    social_path = OUT_DIR / "social-preview.png"
+    build_social().save(social_path, optimize=True)
+    print(f"Wrote {social_path}")
     logo_path = OUT_DIR / "logo.png"
     build_logo().save(logo_path, optimize=True)
     print(f"Wrote {logo_path}")

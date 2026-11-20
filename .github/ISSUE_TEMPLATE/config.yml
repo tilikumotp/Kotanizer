@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Testing guide
+    url: https://github.com/tilikumotp/Kotanizer/blob/main/docs/TESTING.md
+    about: Install steps, what to try, and where the logs live.
