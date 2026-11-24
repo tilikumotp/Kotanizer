@@ -7,15 +7,15 @@ Local-first document organizer, converter and study-book compiler. Documents nev
 | File | Size | Notes |
 | --- | --- | --- |
 | `Kotanizer-Setup.exe` | 341.8 MB | Installer (per-user install, Inno Setup) |
-| `Kotanizer-Windows-x64.zip` | 364 MB | Portable: extract and run `Kotanizer.exe` |
+| `Kotanizer-Windows-x64.zip` | 364.3 MB | Portable: extract and run `Kotanizer.exe` |
 
-Both bundles ship the bundled Model2Vec embedding model, so semantic search, clustering and Kitaplık work offline out of the box.
+Both bundles are built from the same commit and ship the bundled Model2Vec embedding model, so semantic search, clustering and Kitaplık work offline out of the box.
 
 ## SHA-256
 
 ```
-095640c815476d6cf7c4a5236caf0e5775045974dcea1606df3e28ff5b90ce84  Kotanizer-Setup.exe
-1949ca35b9f7814c66948deeecb6e4ecc67c47d71b1025c94e0ecbe0bf8b6e0d  Kotanizer-Windows-x64.zip
+225c5a36f13b9c6998c6a8df81e159805e260a2f93ca0f77fc4ff2603b23c33a  Kotanizer-Setup.exe
+6117e1222d0d6bf608e5aae4e9de21d2717060c7205c5f3beaf158c5e0ce5e81  Kotanizer-Windows-x64.zip
 ```
 
 Verify with PowerShell:
@@ -29,6 +29,12 @@ Get-FileHash .\Kotanizer-Setup.exe -Algorithm SHA256
 Windows SmartScreen will show "Windows protected your PC" on first run, and some antivirus engines may flag PyInstaller bundles as false positives.
 
 To proceed: **More info → Run anyway**. The SHA-256 values above let you confirm the download was not modified. Code signing may be added in a future release.
+
+## Security baseline in this build
+
+- The local API only accepts `127.0.0.1`, `localhost` and `testserver` host headers, which blocks DNS-rebinding attempts from other sites.
+- `/api/open-file` only launches documents, images and `.html` files, so the local API cannot be used to start an arbitrary executable.
+- No document, embedding or query leaves the machine. The only network access is the optional one-time Turkish OCR model download (see the README).
 
 ## Requirements
 

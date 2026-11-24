@@ -154,7 +154,7 @@ async def lifespan(_: FastAPI):
     logger.info("Kotanizer API stopped")
 
 
-app = FastAPI(title=settings.app_name, version="0.1.0", lifespan=lifespan)
+app = FastAPI(title=settings.app_name, version="1.0.0", lifespan=lifespan)
 # DNS-rebinding defence: a page served from an attacker domain that resolves to
 # 127.0.0.1 still sends its own domain in the Host header; only loopback names pass.
 # "testserver" is Starlette's TestClient host and cannot resolve from a browser.

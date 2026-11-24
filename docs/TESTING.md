@@ -75,7 +75,26 @@ istemiyorsan kişisel yolları sil.
 - İlgili log satırları (yolları temizleyerek)
 - Mümkünse ekran görüntüsü
 
-## 7. Bilinen sınırlar
+## 7. Sorun giderme
+
+**Kurulumda SmartScreen uyarısı.** Beklenen durum; *More info → Run anyway*.
+
+**Pencere açılmıyor veya boş geliyor.** Uygulama arayüzü için Microsoft Edge
+WebView2 çalışma zamanını kullanır. Windows 10/11'de genellikle kuruludur; değilse
+[WebView2 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)
+kurup tekrar dene.
+
+**Antivirüs dosyayı karantinaya aldı.** PyInstaller ile paketlenmiş imzasız
+çalıştırılabilir dosyalar zaman zaman yanlış pozitif verir. Dosyayı istisnalara
+ekle ve indirdiğin SHA-256'yı sürüm notlarıyla karşılaştır.
+
+**İkinci kez açınca hiçbir şey olmuyor.** Uygulama tek örnek çalışır; görev
+çubuğunda açık bir pencere olup olmadığına bak.
+
+**Tarama çok yavaş.** Taranmış PDF'ler OCR gerektirir. `OCR_MAX_PAGES` değerini
+düşürerek veya OCR'ı kapatarak hızlandırabilirsin.
+
+## 8. Bilinen sınırlar
 
 - Uygulama yalnızca Windows'ta çalışır.
 - Kurulumcu imzasız olduğu için SmartScreen uyarır.

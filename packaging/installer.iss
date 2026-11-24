@@ -1,7 +1,7 @@
 #define MyAppName "Kotanizer"
-#define MyAppVersion "0.1.0"
+#define MyAppVersion "1.0.0"
 #define MyAppPublisher "Kotanizer Team"
-#define MyAppURL "https://github.com/Kotanizer/kotanizer"
+#define MyAppURL "https://github.com/tilikumotp/Kotanizer"
 #define MyAppExeName "Kotanizer.exe"
 
 [Setup]

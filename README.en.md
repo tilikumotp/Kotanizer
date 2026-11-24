@@ -169,8 +169,9 @@ Tests live in `backend/tests`:
 ### Build the installer
 
 The packaging script builds the frontend, runs PyInstaller with
-`packaging/Kotanizer.spec` and compiles `packaging/output/Kotanizer-Setup.exe`.
-It requires [Inno Setup 6](https://jrsoftware.org/isinfo.php).
+`packaging/Kotanizer.spec`, and produces `packaging/output/Kotanizer-Setup.exe`
+together with the portable `packaging/output/Kotanizer-Windows-x64.zip` from the
+same build. It requires [Inno Setup 6](https://jrsoftware.org/isinfo.php).
 
 ```powershell
 .\.venv\Scripts\python.exe packaging\build_package.py

@@ -171,8 +171,9 @@ Testler `backend/tests` altındadır:
 ### Kurulumcuyu derle
 
 Paketleme betiği arayüzü derler, `packaging/Kotanizer.spec` ile PyInstaller
-çalıştırır ve `packaging/output/Kotanizer-Setup.exe` dosyasını üretir. Betik
-[Inno Setup 6](https://jrsoftware.org/isinfo.php) gerektirir.
+çalıştırır, `packaging/output/Kotanizer-Setup.exe` kurulumcusunu ve aynı
+derlemeden `packaging/output/Kotanizer-Windows-x64.zip` taşınabilir arşivini
+üretir. Betik [Inno Setup 6](https://jrsoftware.org/isinfo.php) gerektirir.
 
 ```powershell
 .\.venv\Scripts\python.exe packaging\build_package.py

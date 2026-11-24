@@ -19,6 +19,10 @@
   geometrisinden banner, logo ve sosyal önizleme üretir.
 * **Test rehberi:** `docs/TESTING.md` — kurulum, denenecek akışlar, log konumu ve
   kopya klasörde geri alma testi.
+* **Paketleme:** Kurulumcu ve taşınabilir arşiv artık tek derlemeden üretiliyor;
+  `build_package.py` arayüzü her zaman yeniden derliyor ve iki dosyanın SHA-256
+  değerini birlikte yazdırıyor. Sürüm `0.1.0` → `1.0.0`, kurulumcudaki proje
+  adresi doğru repo'ya çevrildi.
 
 ## 2026-11-12 — Otomatik düzenleyici: ders-serisi kümeler ve isimlandırma düzeltmesi
 

@@ -58,17 +58,24 @@ def run_step(title: str, command: list[str | Path], cwd: Path) -> None:
     print(f"[+] Completed: {title} in {elapsed:.1f}s")
 
 
+def build_portable_zip(dist_dir: Path) -> Path:
+    """Archive the same PyInstaller output the installer uses."""
+    zip_base = OUTPUT_DIR / "Kotanizer-Windows-x64"
+    zip_path = zip_base.with_suffix(".zip")
+    zip_path.unlink(missing_ok=True)
+    archive = shutil.make_archive(str(zip_base), "zip", root_dir=str(dist_dir))
+    print(f"[+] Portable archive ready: {archive}")
+    return Path(archive)
+
+
 def main() -> None:
     t_start = time.perf_counter()
     print("=" * 60)
     print("  Kotanizer - Automated Windows Package Builder")
     print("=" * 60)
 
-    # 1. Frontend Build
-    if not (FRONTEND_DIST / "index.html").is_file():
-        run_step("Building Frontend Assets", ["npm.cmd", "run", "build"], FRONTEND_DIR)
-    else:
-        print(f"[+] Frontend dist found at {FRONTEND_DIST}")
+    # 1. Frontend Build — always rebuild so a release never ships stale assets.
+    run_step("Building Frontend Assets", ["npm.cmd", "run", "build"], FRONTEND_DIR)
 
     # 2. PyInstaller Build
     spec_file = PACKAGING_DIR / "Kotanizer.spec"
@@ -96,7 +103,10 @@ def main() -> None:
 
     print(f"[+] Kotanizer executable built at {target_exe}")
 
-    # 3. Inno Setup Compiler
+    # 3. Portable archive from the same build
+    zip_path = build_portable_zip(dist_dir)
+
+    # 4. Inno Setup Compiler
     iscc_path = find_iscc()
     if iscc_path:
         iss_file = PACKAGING_DIR / "installer.iss"
@@ -104,19 +114,17 @@ def main() -> None:
 
         setup_exe = OUTPUT_DIR / "Kotanizer-Setup.exe"
         if setup_exe.is_file():
-            size_mb = setup_exe.stat().st_size / (1024 * 1024)
-            hash_hex = sha256_of_file(setup_exe)
             total_elapsed = time.perf_counter() - t_start
-
             print("\n" + "=" * 60)
-            print("  SUCCESS! Kotanizer Kurulum Paketi Hazırlandı")
+            print("  SUCCESS! Kotanizer paketleri hazır")
             print("=" * 60)
-            print(f" Kurulum Dosyası : {setup_exe}")
-            print(f" Dosya Boyutu    : {size_mb:.2f} MB")
-            print(f" SHA-256 Özeti   : {hash_hex}")
+            for artifact in (setup_exe, zip_path):
+                size_mb = artifact.stat().st_size / (1024 * 1024)
+                print(f" {artifact.name:<32} {size_mb:>8.2f} MB")
+                print(f"   SHA-256: {sha256_of_file(artifact)}")
             print(f" Toplam Süre     : {total_elapsed:.1f} saniye")
             print("=" * 60)
-            print("Kullanıcılar bu tek dosyaya çift tıklayarak Kotanizer'ı kurabilir.")
+            print("Kullanıcılar kurulum dosyasına çift tıklayarak veya arşivi açarak çalıştırabilir.")
         else:
             print(f"[!] Installer executable not found at {setup_exe}")
     else:
