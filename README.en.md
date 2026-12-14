@@ -65,7 +65,7 @@ machine.
 | File | Size | Notes |
 | --- | --- | --- |
 | [`Kotanizer-Setup.exe`](https://github.com/tilikumotp/Kotanizer/releases) | 341.8 MB | Per-user installer (Inno Setup) |
-| [`Kotanizer-Windows-x64.zip`](https://github.com/tilikumotp/Kotanizer/releases) | 364 MB | Portable; extract and run `Kotanizer.exe` |
+| [`Kotanizer-Windows-x64.zip`](https://github.com/tilikumotp/Kotanizer/releases) | 364.3 MB | Portable; extract and run `Kotanizer.exe` |
 
 Requirements: Windows 10 or 11, 64-bit. Microsoft Word is optional and only used
 for the highest-fidelity DOCX → PDF route. Both bundles ship the Model2Vec

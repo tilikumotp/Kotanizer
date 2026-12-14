@@ -65,7 +65,7 @@ cihazdan çıkmaz.
 | Dosya | Boyut | Not |
 | --- | --- | --- |
 | [`Kotanizer-Setup.exe`](https://github.com/tilikumotp/Kotanizer/releases) | 341,8 MB | Kullanıcı bazlı kurulum (Inno Setup) |
-| [`Kotanizer-Windows-x64.zip`](https://github.com/tilikumotp/Kotanizer/releases) | 364 MB | Taşınabilir; arşivi aç ve `Kotanizer.exe` çalıştır |
+| [`Kotanizer-Windows-x64.zip`](https://github.com/tilikumotp/Kotanizer/releases) | 364,3 MB | Taşınabilir; arşivi aç ve `Kotanizer.exe` çalıştır |
 
 Gereksinimler: Windows 10 veya 11, 64-bit. Microsoft Word isteğe bağlıdır ve
 yalnızca en yüksek sadakatli DOCX → PDF yolunda kullanılır. Her iki paket de
