@@ -346,19 +346,31 @@ class TransactionTests(unittest.TestCase):
                 self.assertIn("Çalışma Kitabı", book[0].get_text().replace("\u00a0", " "))
 
     def test_compile_sync_increments_existing_output_and_emits_progress(self) -> None:
+        import app.main as app_module
         from app.main import CompileRequest, _compile_sync
 
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
+            # Hermetic DB: the module-global repository points at the real
+            # %LOCALAPPDATA% database, which does not exist on a fresh machine
+            # (e.g. CI runners) where no table has been initialized yet.
+            database = Database(root / "state.sqlite3")
+            database.initialize()
+            repository = Repository(database)
             first = root / "01.md"
             first.write_text("# Giriş\n\nİlk ders.", encoding="utf-8")
             target = root / "Calisma_Kitabi.pdf"
             target.write_bytes(b"existing")
             events: list[dict[str, object]] = []
-            result = _compile_sync(
-                CompileRequest(source_paths=[str(first)], output_path=str(target), title="Çalışma Kitabı"),
-                notify=events.append,
-            )
+            with (
+                patch.object(app_module, "repository", repository),
+                patch.object(app_module, "database", database),
+                patch.object(app_module, "transaction_manager", TransactionManager(repository)),
+            ):
+                result = _compile_sync(
+                    CompileRequest(source_paths=[str(first)], output_path=str(target), title="Çalışma Kitabı"),
+                    notify=events.append,
+                )
             self.assertEqual(Path(result["output_path"]).name, "Calisma_Kitabi_2.pdf")
             self.assertTrue(Path(result["output_path"]).is_file())
             self.assertTrue(any(event.get("type") == "compile_progress" for event in events))
