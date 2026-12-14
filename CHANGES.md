@@ -1,5 +1,19 @@
 # Kotanizer — Change Log
 
+## 2026-12-14 — Herkese açık yayın + repo yenileme
+
+* **Yayın:** Repo public'e açıldı; v1.0.0 release'ine `Kotanizer-Setup.exe` ve
+  taşınabilir zip yüklendi (SHA-256 değerleri release notlarıyla doğrulandı).
+* **CI:** `.github/workflows/ci.yml` — Windows'ta backend testleri (Python 3.11),
+  Ubuntu'da frontend lint/test/build; push ve PR'larda otomatik koşuyor.
+* **Geliştirme:** `backend/requirements-dev.txt` (pytest dahil) eklendi;
+  `CONTRIBUTING.md`, `SECURITY.md`, PR şablonu ve özellik isteği şablonu açıldı.
+* **README:** CI rozeti, WebView2 gereksinimi, Python sürüm seçimi notu;
+  ekran görüntüsü tablosuna Kitaplık ve Belge Dönüştürücü eklendi.
+* **Ekran görüntüleri:** `packaging/capture_screenshots.py` ile gerçek arayüzden
+  yeniden çekildi (1600×900, analiz edilmiş Türkçe korpus, nötr dosya yolları).
+* **Sürüm eşitleme:** frontend `package.json` sürümü `1.0.0` yapıldı.
+
 ## 2026-11-19 — GitHub sürümü: güvenlik sertleştirmesi ve ürün sayfası
 
 * **Güvenlik:** `TrustedHostMiddleware` yalnızca `127.0.0.1`, `localhost` ve

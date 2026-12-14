@@ -23,6 +23,7 @@
   <img alt="React" src="https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=0B0F19">
   <img alt="Çevrimdışı çalışır" src="https://img.shields.io/badge/Runs-offline-22C55E?style=flat-square">
   <img alt="MIT lisansı" src="https://img.shields.io/badge/License-MIT-6366F1?style=flat-square">
+  <a href="https://github.com/tilikumotp/Kotanizer/actions/workflows/ci.yml"><img alt="CI durumu" src="https://github.com/tilikumotp/Kotanizer/actions/workflows/ci.yml/badge.svg"></a>
 </p>
 
 Kotanizer, klasörlerine sığmayan ders malzemesi için bir Windows masaüstü
@@ -40,12 +41,22 @@ cihazdan çıkmaz.
 <table>
   <tr>
     <td width="50%">
-      <img src="docs/screenshots/polished-dark.png" alt="Akıllı Düzenleyici, karanlık tema">
+      <img src="docs/screenshots/polished-main.png" alt="Akıllı Düzenleyici, açık tema">
       <p align="center"><sub><b>Akıllı Düzenleyici</b> — klasörü seç, tara, önerilen grupları incele</sub></p>
     </td>
     <td width="50%">
-      <img src="docs/screenshots/polished-main.png" alt="Akıllı Düzenleyici, açık tema">
-      <p align="center"><sub>Aynı çalışma alanı, açık tema</sub></p>
+      <img src="docs/screenshots/polished-dark.png" alt="Akıllı Düzenleyici, karanlık tema">
+      <p align="center"><sub>Aynı çalışma alanı, karanlık tema</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="docs/screenshots/polished-library.png" alt="Kitaplık arama sonuçları">
+      <p align="center"><sub><b>Kitaplık</b> — tam metin, anlamsal ve hibrit arama</sub></p>
+    </td>
+    <td width="50%">
+      <img src="docs/screenshots/polished-convert.png" alt="Belge Dönüştürücü">
+      <p align="center"><sub><b>Belge Dönüştürücü</b> — tekil dönüştürme ve çalışma kitabı derleme</sub></p>
     </td>
   </tr>
   <tr>
@@ -67,8 +78,10 @@ cihazdan çıkmaz.
 | [`Kotanizer-Setup.exe`](https://github.com/tilikumotp/Kotanizer/releases) | 341,8 MB | Kullanıcı bazlı kurulum (Inno Setup) |
 | [`Kotanizer-Windows-x64.zip`](https://github.com/tilikumotp/Kotanizer/releases) | 364,3 MB | Taşınabilir; arşivi aç ve `Kotanizer.exe` çalıştır |
 
-Gereksinimler: Windows 10 veya 11, 64-bit. Microsoft Word isteğe bağlıdır ve
-yalnızca en yüksek sadakatli DOCX → PDF yolunda kullanılır. Her iki paket de
+Gereksinimler: Windows 10 veya 11, 64-bit ve Microsoft Edge WebView2 çalışma
+zamanı (genellikle Windows 10/11 ile kurulu gelir; yoksa Microsoft'tan ücretsiz
+kurulabilir). Microsoft Word isteğe bağlıdır ve yalnızca en yüksek sadakatli
+DOCX → PDF yolunda kullanılır. Her iki paket de
 Model2Vec gömme modelini içerir; anlamsal arama ve kümeleme kutudan çıktığı gibi
 çalışır.
 
@@ -142,6 +155,9 @@ Algoritmalar, parametreleri ve API yüzeyi
 
 Gereksinimler: 64-bit Python 3.11+ ve Node.js 20.19+ veya 22.12+.
 
+> **Not:** Aşağıdaki `py -3.11` yerine yüklü başka bir 3.11+ sürümünü
+> kullanabilirsiniz (örn. `py -3.12`, `py -3.13` veya `python -m venv .venv`).
+
 ```powershell
 git clone https://github.com/tilikumotp/Kotanizer.git
 cd Kotanizer
@@ -162,11 +178,26 @@ arayüzünü yerel bir `pywebview` penceresinde açar. Arayüz geliştirmesi iç
 `python run_desktop.py --browser` pywebview yerine sistem tarayıcısını kullanır.
 `frontend/dist` içindeki üretim dosyaları FastAPI tarafından sunulur.
 
-Testler `backend/tests` altındadır:
+Testler `backend/tests` altındadır. Geliştirme bağımlılıkları (pytest dahil) için:
 
 ```powershell
+.\.venv\Scripts\python.exe -m pip install -r backend\requirements-dev.txt
 .\.venv\Scripts\python.exe -m pytest backend\tests -q
 ```
+
+Frontend tarafında:
+
+```powershell
+cd frontend
+npm run lint
+npm test
+npm run build
+cd ..
+```
+
+Push ve pull request'lerde aynı kontroller GitHub Actions üzerinde koşar
+([CI durumu](https://github.com/tilikumotp/Kotanizer/actions/workflows/ci.yml)).
+Katkı kuralları için [CONTRIBUTING.md](CONTRIBUTING.md) dosyasına bakın.
 
 ### Kurulumcuyu derle
 
@@ -252,6 +283,8 @@ docs/                Mimari, sürüm notları, ekran görüntüleri, kullanılab
 * [Test rehberi](docs/TESTING.md) — kurulum, denenecek akışlar ve log konumu
 * [Kullanılabilirlik raporu](docs/KULLANILABILIRLIK_RAPORU.md) — gerçek korpus koşusunun bulguları
 * [Değişiklikler](CHANGES.md) — uygulama geçmişi
+* [Katkı Rehberi](CONTRIBUTING.md) — geliştirme ortamı, testler ve PR kuralları
+* [Güvenlik Politikası](SECURITY.md) — desteklenen sürümler ve açık bildirimi
 
 ## Bilinen sınırlar
 

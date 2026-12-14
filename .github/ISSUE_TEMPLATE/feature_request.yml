@@ -1,0 +1,38 @@
+name: Feature request
+description: Suggest an improvement for Kotanizer
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the suggestion. Keep in mind Kotanizer is local-first:
+        features that upload documents to a cloud service are out of scope.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What are you trying to do that Kotanizer cannot do today?
+      placeholder: |
+        When I ... I want/at least ... because ...
+      validations:
+        required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How do you imagine it working?
+      validations:
+        required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Workarounds you use today, if any.
+      validations:
+        required: false
+  - type: textarea
+    id: extra
+    attributes:
+      label: Extra context
+      validations:
+        required: false

@@ -23,6 +23,7 @@
   <img alt="React" src="https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=0B0F19">
   <img alt="Runs offline" src="https://img.shields.io/badge/Runs-offline-22C55E?style=flat-square">
   <img alt="MIT license" src="https://img.shields.io/badge/License-MIT-6366F1?style=flat-square">
+  <a href="https://github.com/tilikumotp/Kotanizer/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/tilikumotp/Kotanizer/actions/workflows/ci.yml/badge.svg"></a>
 </p>
 
 Kotanizer is a Windows desktop app for study material that has outgrown its
@@ -40,12 +41,22 @@ machine.
 <table>
   <tr>
     <td width="50%">
-      <img src="docs/screenshots/polished-dark.png" alt="Smart Organizer in dark mode">
+      <img src="docs/screenshots/polished-main.png" alt="Smart Organizer in light mode">
       <p align="center"><sub><b>Smart Organizer</b> — choose a folder, scan, review the proposed groups</sub></p>
     </td>
     <td width="50%">
-      <img src="docs/screenshots/polished-main.png" alt="Smart Organizer in light mode">
-      <p align="center"><sub>The same workspace in light mode</sub></p>
+      <img src="docs/screenshots/polished-dark.png" alt="Smart Organizer in dark mode">
+      <p align="center"><sub>The same workspace in dark mode</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="docs/screenshots/polished-library.png" alt="Library search results">
+      <p align="center"><sub><b>Library</b> — full-text, semantic and hybrid search</sub></p>
+    </td>
+    <td width="50%">
+      <img src="docs/screenshots/polished-convert.png" alt="Document converter">
+      <p align="center"><sub><b>Converter</b> — single-file conversion and study-book compilation</sub></p>
     </td>
   </tr>
   <tr>
@@ -67,8 +78,10 @@ machine.
 | [`Kotanizer-Setup.exe`](https://github.com/tilikumotp/Kotanizer/releases) | 341.8 MB | Per-user installer (Inno Setup) |
 | [`Kotanizer-Windows-x64.zip`](https://github.com/tilikumotp/Kotanizer/releases) | 364.3 MB | Portable; extract and run `Kotanizer.exe` |
 
-Requirements: Windows 10 or 11, 64-bit. Microsoft Word is optional and only used
-for the highest-fidelity DOCX → PDF route. Both bundles ship the Model2Vec
+Requirements: Windows 10 or 11, 64-bit, and the Microsoft Edge WebView2 runtime
+(usually included with Windows 10/11; install it free from Microsoft if missing).
+Microsoft Word is optional and only used for the highest-fidelity DOCX → PDF
+route. Both bundles ship the Model2Vec
 embedding model, so semantic search and clustering work out of the box.
 
 > [!WARNING]
@@ -141,6 +154,9 @@ The algorithms, their parameters and the API surface are documented in
 
 Requirements: 64-bit Python 3.11+, and Node.js 20.19+ or 22.12+.
 
+> **Note:** Instead of `py -3.11` below, use any installed 3.11+ interpreter
+> (e.g. `py -3.12`, `py -3.13`, or `python -m venv .venv`).
+
 ```powershell
 git clone https://github.com/tilikumotp/Kotanizer.git
 cd Kotanizer
@@ -160,11 +176,26 @@ from `backend` and `npm run dev` from `frontend`; Vite proxies API and WebSocket
 requests. `python run_desktop.py --browser` uses the system browser instead of
 pywebview. Production assets in `frontend/dist` are served by FastAPI.
 
-Tests live in `backend/tests`:
+Tests live in `backend/tests`. Install the development dependencies (including pytest) first:
 
 ```powershell
+.\.venv\Scripts\python.exe -m pip install -r backend\requirements-dev.txt
 .\.venv\Scripts\python.exe -m pytest backend\tests -q
 ```
+
+On the frontend side:
+
+```powershell
+cd frontend
+npm run lint
+npm test
+npm run build
+cd ..
+```
+
+The same checks run on GitHub Actions for every push and pull request
+([CI status](https://github.com/tilikumotp/Kotanizer/actions/workflows/ci.yml)).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution rules.
 
 ### Build the installer
 
@@ -249,6 +280,8 @@ docs/                Architecture, release notes, screenshots, usability review
 * [Testing guide](docs/TESTING.md) — install, what to try and where the logs live (Turkish)
 * [Usability review](docs/KULLANILABILIRLIK_RAPORU.md) — findings from a real corpus run (Turkish)
 * [Changes](CHANGES.md) — implementation history
+* [Contributing guide](CONTRIBUTING.md) — dev setup, tests and PR rules
+* [Security policy](SECURITY.md) — supported versions and vulnerability reporting
 
 ## Known limitations
 
